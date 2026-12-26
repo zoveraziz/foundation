@@ -1,0 +1,90 @@
+import Link from "next/link";
+import BrandLogo from "./BrandLogo";
+
+export default function Footer() {
+  return (
+    <footer className="bg-emeraldDark text-[#C7DBD0] border-t border-white/10 mt-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="space-y-4 lg:col-span-2">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center">
+                <BrandLogo className="w-5 h-5" detailed={false} />
+              </div>
+              <div>
+                <div className="text-white font-bold text-lg">আল-ইহসান ফাউন্ডেশন</div>
+                <div className="text-[11px] font-display tracking-widest uppercase text-[#E3BE76]">
+                  Al-Ihsan Foundation · Est. 2006
+                </div>
+              </div>
+            </div>
+            <p className="text-sm leading-relaxed max-w-md">
+              সিলেটভিত্তিক একটি অলাভজনক ও সম্পূর্ণ স্বচ্ছ সামাজিক উন্নয়ন সংস্থা। প্রতিটি পেজ ও প্রজেক্ট Next.js App Router-এ আলাদা রাউট হিসেবে সাজানো হয়েছে।
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <div className="text-xs font-display font-bold uppercase tracking-widest text-white">
+              পেজসমূহ
+            </div>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/about" className="hover:text-white transition">
+                  আমাদের পরিচিতি
+                </Link>
+              </li>
+              <li>
+                <Link href="/projects" className="hover:text-white transition">
+                  প্রজেক্টসমূহ
+                </Link>
+              </li>
+              <li>
+                <Link href="/donors" className="hover:text-white transition">
+                  দাতাবৃন্দ ও দেশভিত্তিক অবদান
+                </Link>
+              </li>
+              <li>
+                <Link href="/transparency" className="hover:text-white transition">
+                  আর্থিক স্বচ্ছতা
+                </Link>
+              </li>
+              <li>
+                <Link href="/archive" className="hover:text-white transition">
+                  ২০ বছরের আর্কাইভ
+                </Link>
+              </li>
+              <li>
+                <Link href="/committee" className="hover:text-white transition">
+                  কমিটি ও টিম
+                </Link>
+              </li>
+              <li>
+                <Link href="/donate" className="hover:text-white transition">
+                  অনুদান ও আবেদনপত্র
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <div className="text-xs font-display font-bold uppercase tracking-widest text-white">
+              যোগাযোগ
+            </div>
+            <ul className="space-y-2 text-sm">
+              <li>হাউস ১২, রোড ৪, সুবিদবাজার, সিলেট</li>
+              <li className="font-display">info@alihsanfoundation.org</li>
+              <li className="font-display">+880 1700-000000 (ডেমো)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#9AB3A5]">
+          <div>© ২০২৬ আল-ইহসান ফাউন্ডেশন। Next.js ওয়েব পোর্টাল (নমুনা ডেটা)।</div>
+          <div className="font-display">
+            Routes: / · /about · /projects · /projects/[slug] · /donors · /transparency · /archive · /committee · /donate
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
