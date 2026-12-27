@@ -27,7 +27,7 @@ export default async function ProjectDetailPage({
         <div className="max-w-7xl mx-auto px-4 py-12">
           <Link
             href="/projects"
-            className="inline-block px-5 py-2.5 rounded-xl bg-emeraldDeep text-white text-sm font-semibold"
+            className="inline-block px-5 py-2.5 rounded-full bg-navy hover:bg-navyMid text-white text-sm font-bold transition"
           >
             ← সব প্রজেক্টে ফিরে যান
           </Link>

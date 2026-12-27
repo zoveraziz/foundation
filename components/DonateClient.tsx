@@ -38,12 +38,12 @@ export default function DonateClient({
   ];
 
   return (
-    <section className="py-12 sm:py-16">
+    <section className="py-12 sm:py-16 bg-canvas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-hairline p-6 sm:p-7 space-y-5">
+        <div className="lg:col-span-5 bg-white rounded-3xl border border-line p-6 sm:p-7 space-y-5 shadow-sm">
           <div>
             <div className="eyebrow">PAYMENT CHANNELS</div>
-            <h2 className="text-xl font-bold text-emeraldDeep mt-1">
+            <h2 className="text-xl font-bold text-navy mt-1">
               অনুদান পাঠানোর মাধ্যম
             </h2>
             <p className="text-xs text-muted mt-1">
@@ -54,18 +54,18 @@ export default function DonateClient({
             {channels.map((item) => (
               <div
                 key={item.label}
-                className="flex items-center justify-between gap-3 rounded-xl bg-paper border border-hairline px-4 py-3"
+                className="flex items-center justify-between gap-3 rounded-xl bg-canvas border border-line px-4 py-3.5"
               >
                 <div>
                   <div className="text-xs text-muted">{item.label}</div>
-                  <div className="font-display font-bold text-emeraldDeep mt-0.5">
+                  <div className="font-display font-bold text-navy mt-0.5">
                     {item.val}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => copyText(item.val, "নম্বর কপি করা হয়েছে")}
-                  className="px-3 py-1.5 rounded-lg bg-white border border-hairline hover:bg-emeraldSoft text-xs font-semibold text-emeraldDeep"
+                  className="px-3.5 py-1.5 rounded-full bg-white border border-line hover:bg-navySoft text-xs font-bold text-navy transition"
                 >
                   কপি
                 </button>
@@ -74,10 +74,10 @@ export default function DonateClient({
           </div>
         </div>
 
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-hairline p-6 sm:p-7 space-y-4">
+        <div className="lg:col-span-7 bg-white rounded-3xl border border-line p-6 sm:p-7 space-y-4 shadow-sm">
           <div>
             <div className="eyebrow">DIGITAL APPEAL LETTER</div>
-            <h2 className="text-xl font-bold text-emeraldDeep mt-1">
+            <h2 className="text-xl font-bold text-navy mt-1">
               প্রজেক্টভিত্তিক আবেদনপত্র জেনারেটর
             </h2>
           </div>
@@ -92,7 +92,7 @@ export default function DonateClient({
               id="appealSelect"
               value={projectId}
               onChange={(e) => handleProjectChange(e.target.value)}
-              className="styled-select w-full rounded-xl border border-hairline bg-paper px-4 py-2.5 text-base sm:text-sm font-medium focus:outline-none focus:border-emeraldDeep"
+              className="styled-select w-full rounded-xl border border-line bg-canvas px-4 py-2.5 text-base sm:text-sm font-medium text-navy focus:outline-none focus:border-navy"
             >
               {PROJECTS.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -105,12 +105,12 @@ export default function DonateClient({
             rows={10}
             value={letterText}
             onChange={(e) => setLetterText(e.target.value)}
-            className="w-full rounded-xl border border-hairline bg-paper p-4 text-sm leading-relaxed focus:outline-none focus:border-emeraldDeep"
+            className="w-full rounded-xl border border-line bg-canvas p-4 text-sm text-ink leading-relaxed focus:outline-none focus:border-navy"
           />
           <button
             type="button"
             onClick={() => copyText(letterText, "আবেদনপত্র কপি করা হয়েছে")}
-            className="w-full py-3.5 rounded-xl bg-emeraldDeep hover:bg-emeraldDark text-white font-semibold text-sm transition"
+            className="w-full py-3.5 rounded-full bg-amber hover:bg-amberDark text-white font-bold text-sm transition shadow-sm"
           >
             আবেদনপত্র কপি করুন (WhatsApp / Facebook-এ শেয়ারের জন্য)
           </button>

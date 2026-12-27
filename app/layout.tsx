@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
-import { Hind_Siliguri, Inter } from "next/font/google";
+import { Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
-import TopUtilityBar from "@/components/TopUtilityBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Toast from "@/components/Toast";
 
-const hindSiliguri = Hind_Siliguri({
+const notoBengali = Noto_Sans_Bengali({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-hind-siliguri",
+  variable: "--font-bengali",
   display: "swap",
 });
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -33,14 +32,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="bn"
-      className={`${hindSiliguri.variable} ${inter.variable}`}
-    >
-      <body className="antialiased min-h-screen flex flex-col selection:bg-emeraldDeep selection:text-white">
+    <html lang="bn" className={`${notoBengali.variable} ${plusJakarta.variable}`}>
+      <body className="antialiased min-h-screen flex flex-col selection:bg-navy selection:text-white">
         <AppProvider>
           <Toast />
-          <TopUtilityBar />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

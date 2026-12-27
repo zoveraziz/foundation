@@ -62,14 +62,14 @@ export default function Header() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3 shrink-0">
-          <div className="w-10 h-10 rounded-xl bg-emeraldDeep flex items-center justify-center shrink-0 shadow-sm">
+    <header className="sticky top-0 z-40 bg-white/92 backdrop-blur-xl border-b border-line shadow-[0_1px_12px_-4px_rgba(15,23,42,0.06)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-3 shrink-0 group">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-navy to-navyMid flex items-center justify-center shrink-0 shadow-sm group-hover:scale-[1.03] transition">
             <BrandLogo className="w-6 h-6" detailed />
           </div>
           <div className="leading-tight">
-            <div className="text-[17px] font-bold text-emeraldDeep tracking-tight">
+            <div className="text-[17px] font-bold text-navy tracking-tight">
               {lang === "bn" ? ORG_CONFIG.nameBn : ORG_CONFIG.nameEn}
             </div>
             <div className="text-[11px] font-display font-medium text-muted tracking-wider uppercase">
@@ -78,17 +78,19 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Desktop Route Nav */}
+        {/* Desktop Pill Nav */}
         <nav
-          className="hidden lg:flex items-center gap-6 text-sm font-semibold text-muted"
+          className="hidden lg:flex items-center gap-1 text-sm font-semibold"
           aria-label="প্রধান নেভিগেশন"
         >
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.key}
               href={item.href}
-              className={`py-1 border-b-2 border-transparent hover:text-emeraldDeep transition whitespace-nowrap ${
-                isActive(item.key, item.href) ? "nav-link-active" : ""
+              className={`px-3.5 py-2 rounded-full transition whitespace-nowrap ${
+                isActive(item.key, item.href)
+                  ? "bg-navySoft text-navy font-bold"
+                  : "text-muted hover:text-navy hover:bg-canvas"
               }`}
             >
               {labels[item.key]}
@@ -97,27 +99,27 @@ export default function Header() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={toggleLang}
-            className="px-3 py-1.5 rounded-lg border border-hairline bg-white hover:bg-emeraldSoft text-xs font-display font-semibold text-emeraldDeep transition"
+            className="px-3.5 py-1.5 rounded-full border border-line bg-canvas hover:bg-navySoft text-xs font-display font-bold text-navy transition"
             aria-label="ভাষা পরিবর্তন"
           >
             {lang === "bn" ? "EN" : "বাং"}
           </button>
           <Link
             href="/donate"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emeraldDeep hover:bg-emeraldDark text-white text-sm font-semibold transition shadow-sm whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber hover:bg-amberDark text-white text-sm font-bold transition shadow-sm whitespace-nowrap"
           >
-            <HeartHandshake className="w-4 h-4 text-[#E3BE76]" />
+            <HeartHandshake className="w-4 h-4 text-white" />
             <span>{labels.btn_donate}</span>
           </Link>
           <button
             ref={btnRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-hairline bg-white text-emeraldDeep"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-line bg-canvas text-navy hover:bg-navySoft transition"
             aria-label="মেনু খুলুন"
             aria-expanded={mobileOpen}
           >
@@ -130,28 +132,30 @@ export default function Header() {
       {mobileOpen && (
         <div
           ref={menuRef}
-          className="lg:hidden border-t border-hairline bg-white/98 backdrop-blur-lg shadow-xl px-4 py-4 space-y-1.5 max-h-[82vh] overflow-y-auto fade-in"
+          className="lg:hidden border-t border-line bg-white/98 backdrop-blur-lg shadow-xl px-4 py-4 space-y-1 max-h-[82vh] overflow-y-auto fade-in"
         >
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.key}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-[15px] font-semibold text-ink hover:bg-paper transition ${
-                isActive(item.key, item.href) ? "mobile-nav-active" : ""
+              className={`flex items-center justify-between px-4 py-3 rounded-xl text-[15px] transition ${
+                isActive(item.key, item.href)
+                  ? "bg-navySoft text-navy font-bold"
+                  : "font-semibold text-ink hover:bg-canvas"
               }`}
             >
               <span>{labels[item.key]}</span>
               <ChevronRight className="w-4 h-4 text-muted" />
             </Link>
           ))}
-          <div className="pt-2.5 mt-2 border-t border-hairline">
+          <div className="pt-3 mt-2 border-t border-line">
             <Link
               href="/donate"
               onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-emeraldDeep hover:bg-emeraldDark text-white text-sm font-semibold shadow-sm transition"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-amber hover:bg-amberDark text-white text-sm font-bold shadow-sm transition"
             >
-              <HeartHandshake className="w-4 h-4 text-[#E3BE76]" />
+              <HeartHandshake className="w-4 h-4 text-white" />
               <span>{labels.btn_donate}</span>
             </Link>
           </div>

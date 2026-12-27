@@ -67,11 +67,11 @@ export default function DonorsClient() {
             label: "মোট অনুদান (৳)",
             data: countriesSorted.map((x) => x[1].total),
             backgroundColor: [
-              "#0F3D2E",
-              "#B8862D",
-              "#2D735A",
-              "#D1A054",
-              "#5A7F70",
+              "#0F172A",
+              "#D97706",
+              "#0F766E",
+              "#2563EB",
+              "#64748B",
             ],
             borderRadius: 8,
           },
@@ -83,7 +83,7 @@ export default function DonorsClient() {
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { grid: { color: "#EFECE6" } },
+          x: { grid: { color: "#E2E8F0" } },
           y: { grid: { display: false } },
         },
       },
@@ -95,27 +95,27 @@ export default function DonorsClient() {
 
   return (
     <>
-      <section className="bg-emeraldDeep text-white border-b border-white/10">
+      <section className="bg-gradient-to-br from-navy to-navyMid text-white border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="text-[11px] font-display font-bold uppercase tracking-[0.14em] text-[#E3BE76]">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#FBBF24] text-[11px] font-display font-bold tracking-[0.14em] uppercase">
               GLOBAL &amp; LOCAL SUPPORTERS
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
               দাতাবৃন্দ ও দেশভিত্তিক অবদান।
             </h1>
-            <p className="text-sm sm:text-base text-[#C7DBD0]">
+            <p className="text-sm sm:text-base text-slate-200">
               কোন দেশ থেকে কোন প্রজেক্টে কত টাকা এসেছে তার স্বচ্ছ তালিকা। যেসব দাতা নাম প্রকাশ করতে চান না, তাদের দেশ দেখিয়েও ব্যক্তিগত পরিচয় গোপন রাখা হয়।
             </p>
           </div>
-          <div className="inline-flex p-1 rounded-xl bg-emeraldDark border border-white/15 shrink-0 self-start">
+          <div className="inline-flex p-1 rounded-full bg-navy/60 border border-white/15 shrink-0 self-start">
             <button
               type="button"
               onClick={() => setViewMode("public")}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition ${
                 viewMode === "public"
-                  ? "bg-[#E3BE76] text-emeraldDark"
-                  : "text-[#C7DBD0] hover:text-white"
+                  ? "bg-amber text-white"
+                  : "text-slate-200 hover:text-white"
               }`}
             >
               পাবলিক ভিউ
@@ -123,10 +123,10 @@ export default function DonorsClient() {
             <button
               type="button"
               onClick={() => setViewMode("admin")}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition ${
                 viewMode === "admin"
-                  ? "bg-[#E3BE76] text-emeraldDark"
-                  : "text-[#C7DBD0] hover:text-white"
+                  ? "bg-amber text-white"
+                  : "text-slate-200 hover:text-white"
               }`}
             >
               কমিটি অ্যাডমিন ভিউ
@@ -135,7 +135,7 @@ export default function DonorsClient() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-16 bg-canvas">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {/* Country Summary Cards */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -146,31 +146,33 @@ export default function DonorsClient() {
                   key={country}
                   type="button"
                   onClick={() =>
-                    setCountryFilter((prev) => (prev === country ? "all" : country))
+                    setCountryFilter((prev) =>
+                      prev === country ? "all" : country
+                    )
                   }
-                  className={`text-left rounded-2xl border p-5 transition ${
+                  className={`text-left rounded-2xl border p-5 transition shadow-sm ${
                     active
-                      ? "bg-emeraldDeep text-white border-emeraldDeep shadow-md"
-                      : "bg-white text-ink border-hairline hover:border-emeraldDeep/40"
+                      ? "bg-navy text-white border-navy shadow-md"
+                      : "bg-white text-ink border-line hover:border-navy/40"
                   }`}
                 >
                   <div
                     className={`text-xs font-semibold ${
-                      active ? "text-[#E3BE76]" : "text-muted"
+                      active ? "text-[#FBBF24]" : "text-muted"
                     }`}
                   >
                     {country}
                   </div>
                   <div
                     className={`text-xl font-bold tabular mt-1 ${
-                      active ? "text-white" : "text-emeraldDeep"
+                      active ? "text-white" : "text-navy"
                     }`}
                   >
                     {formatBDT(info.total)}
                   </div>
                   <div
                     className={`text-[11px] mt-1 ${
-                      active ? "text-[#C7DBD0]" : "text-muted"
+                      active ? "text-slate-300" : "text-muted"
                     }`}
                   >
                     {info.count}টি অনুদান রেকর্ড
@@ -181,9 +183,9 @@ export default function DonorsClient() {
           </div>
 
           {/* Country Chart */}
-          <div className="bg-white rounded-2xl border border-hairline p-6">
+          <div className="bg-white rounded-3xl border border-line p-6 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h2 className="text-base sm:text-lg font-bold text-emeraldDeep">
+              <h2 className="text-base sm:text-lg font-bold text-navy">
                 দেশভিত্তিক মোট অনুদানের তুলনা (৳)
               </h2>
               <span className="text-xs text-muted">
@@ -196,13 +198,13 @@ export default function DonorsClient() {
           </div>
 
           {/* Filter Bar + Full Donor Table */}
-          <div className="bg-white rounded-2xl border border-hairline p-6 space-y-5">
+          <div className="bg-white rounded-3xl border border-line p-6 space-y-5 shadow-sm">
             <div className="grid md:grid-cols-12 gap-3">
               <div className="md:col-span-3">
                 <select
                   value={countryFilter}
                   onChange={(e) => setCountryFilter(e.target.value)}
-                  className="styled-select w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-base sm:text-sm font-medium focus:outline-none focus:border-emeraldDeep"
+                  className="styled-select w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-base sm:text-sm font-medium text-navy focus:outline-none focus:border-navy"
                 >
                   <option value="all">সব দেশ ({uniqueCountries.length})</option>
                   {uniqueCountries.map((c) => (
@@ -216,7 +218,7 @@ export default function DonorsClient() {
                 <select
                   value={projectFilter}
                   onChange={(e) => setProjectFilter(e.target.value)}
-                  className="styled-select w-full rounded-xl border border-hairline bg-paper px-3.5 py-2.5 text-base sm:text-sm font-medium focus:outline-none focus:border-emeraldDeep"
+                  className="styled-select w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-base sm:text-sm font-medium text-navy focus:outline-none focus:border-navy"
                 >
                   <option value="all">সব প্রজেক্ট ({PROJECTS.length})</option>
                   {PROJECTS.map((p) => (
@@ -232,17 +234,17 @@ export default function DonorsClient() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="নাম, দেশ বা রশিদ নম্বর লিখুন..."
-                  className="w-full rounded-xl border border-hairline bg-paper px-4 py-2.5 min-h-[44px] text-base sm:text-sm focus:outline-none focus:border-emeraldDeep"
+                  className="w-full rounded-xl border border-line bg-canvas px-4 py-2.5 min-h-[44px] text-base sm:text-sm text-navy focus:outline-none focus:border-navy"
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm bg-paper rounded-xl px-4 py-2.5 border border-hairline">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm bg-canvas rounded-xl px-4 py-2.5 border border-line">
               <span className="text-muted">
                 দেখানো হচ্ছে:{" "}
-                <strong className="text-ink">{filtered.length}টি রেকর্ড</strong>
+                <strong className="text-navy">{filtered.length}টি রেকর্ড</strong>
               </span>
-              <span className="font-semibold text-emeraldDeep tabular">
+              <span className="font-bold text-teal tabular">
                 ফিল্টারকৃত মোট: {formatBDT(filteredTotal)}
               </span>
             </div>
@@ -253,7 +255,7 @@ export default function DonorsClient() {
             <div className="overflow-x-auto table-scroll">
               <table className="w-full min-w-[620px] text-left border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-hairline text-xs text-muted uppercase font-display">
+                  <tr className="border-b border-line text-xs text-muted uppercase font-display">
                     <th className="py-3 pr-4">রশিদ</th>
                     <th className="py-3 pr-4">দাতার নাম</th>
                     <th className="py-3 pr-4">দেশ</th>
@@ -263,32 +265,32 @@ export default function DonorsClient() {
                     <th className="py-3 text-right">পরিমাণ</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-hairline">
+                <tbody className="divide-y divide-line">
                   {filtered.length > 0 ? (
                     filtered.map((d) => {
                       const showAnon = viewMode === "public" && d.anonymous;
                       return (
                         <tr key={d.receipt}>
-                          <td className="py-3 pr-4 font-display text-xs font-semibold text-ochre">
+                          <td className="py-3 pr-4 font-display text-xs font-bold text-amberDark">
                             {d.receipt}
                           </td>
-                          <td className="py-3 pr-4 font-medium">
+                          <td className="py-3 pr-4 font-medium text-navy">
                             {showAnon ? "গোপন দাতা" : d.name}{" "}
                             {d.anonymous && viewMode === "admin" && (
-                              <span className="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-ochreSoft text-[#8A6118]">
+                              <span className="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-amberSoft text-amberDark">
                                 গোপন
                               </span>
                             )}
                           </td>
                           <td className="py-3 pr-4">
-                            <span className="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emeraldSoft text-emeraldDeep">
+                            <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-navySoft text-navy">
                               {d.country}
                             </span>
                           </td>
                           <td className="py-3 pr-4 text-xs">
                             <Link
                               href={`/projects/${d.projectId}`}
-                              className="text-emeraldDeep hover:underline font-medium"
+                              className="text-navy hover:text-amber hover:underline font-semibold"
                             >
                               {d.projectTitle}
                             </Link>
@@ -297,9 +299,11 @@ export default function DonorsClient() {
                             {d.method} · {d.date}
                           </td>
                           <td className="py-3 pr-4 font-display text-xs text-muted">
-                            {viewMode === "public" ? maskPhone(d.phone) : d.phone}
+                            {viewMode === "public"
+                              ? maskPhone(d.phone)
+                              : d.phone}
                           </td>
-                          <td className="py-3 text-right font-semibold tabular text-emeraldDeep">
+                          <td className="py-3 text-right font-bold tabular text-teal">
                             {formatBDT(d.amount)}
                           </td>
                         </tr>
